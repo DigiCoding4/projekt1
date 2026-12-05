@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stadtführung Ingolstadt – Geschichte, Legenden & Rundgang</title>
+  <meta name="description" content="Bunte Stadtführung durch Ingolstadt: interaktiver Stadtplan, Geschichte von 806 bis heute, Legenden und Sehenswürdigkeiten mit Bildern.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav" id="top">
+  <a class="logo" href="#top">IN<span>·</span>tour</a>
+  <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false">☰</button>
+  <nav class="nav-links">
+    <a href="#fakten">Fakten</a>
+    <a href="#plan">Stadtplan</a>
+    <a href="#stationen">Stationen</a>
+    <a href="#geschichte">Geschichte</a>
+    <a href="#legenden">Legenden</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <img class="hero-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ingolstadt%20-%20Rathausplatz%20mit%20Altem%20Rathaus%20und%20Turm%20der%20Moritzkirche.jpg?width=1600" alt="Rathausplatz Ingolstadt mit Altem Rathaus und Turm der Moritzkirche">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="kicker">Stadtführung an der Donau</p>
+    <h1>Ingolstadt<br><span class="grad">entdecken</span></h1>
+    <p class="lead">Herzogsstadt, Festung, Universitätsstadt, Geburtsort von Frankenstein und des Reinheitsgebots – ein Rundgang durch 1200 Jahre Geschichte.</p>
+    <div class="hero-btns">
+      <a class="btn btn-primary" href="#plan">Zum Stadtplan</a>
+      <a class="btn btn-ghost" href="#stationen">Stationen ansehen</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAKTEN -->
+<section id="fakten" class="section">
+  <h2 class="section-title"><span class="tag tag-pink">01</span> Ingolstadt in Zahlen</h2>
+  <div class="facts">
+    <div class="fact c1"><strong>806</strong><span>erste Erwähnung als „Ingoldesstat“</span></div>
+    <div class="fact c2"><strong>≈ 142.000</strong><span>Einwohner – zweitgrößte Stadt Oberbayerns</span></div>
+    <div class="fact c3"><strong>1472</strong><span>Gründung der ersten bayerischen Universität</span></div>
+    <div class="fact c4"><strong>1516</strong><span>Reinheitsgebot für Bier erlassen</span></div>
+    <div class="fact c5"><strong>133 km²</strong><span>Stadtfläche beiderseits der Donau</span></div>
+    <div class="fact c6"><strong>≈ 2,5 km</strong><span>Länge unseres Rundgangs (ca. 2–3 Std.)</span></div>
+  </div>
+</section>
+
+<!-- STADTPLAN -->
+<section id="plan" class="section section-alt">
+  <h2 class="section-title"><span class="tag tag-orange">02</span> Stadtplan & Rundgang</h2>
+  <p class="intro">Tippe auf eine Nummer, um mehr zu erfahren. Die bunte Linie zeigt den Rundgang vom Kreuztor bis zum Klenzepark.</p>
+  <div class="map-wrap">
+    <div id="map" role="region" aria-label="Interaktiver Stadtplan von Ingolstadt"></div>
+    <ol class="legend" id="legend"></ol>
+  </div>
+</section>
+
+<!-- STATIONEN -->
+<section id="stationen" class="section">
+  <h2 class="section-title"><span class="tag tag-teal">03</span> Die Stationen</h2>
+  <div class="cards" id="cards"></div>
+</section>
+
+<!-- GESCHICHTE -->
+<section id="geschichte" class="section section-alt">
+  <h2 class="section-title"><span class="tag tag-violet">04</span> Geschichte im Zeitraffer</h2>
+  <ol class="timeline">
+    <li><time>806</time><div><h3>Ingoldesstat</h3><p>In der Reichsteilungsurkunde Karls des Großen wird der Ort „Ingoldesstat“ erstmals erwähnt – vermutlich der Hof eines Mannes namens Ingold.</p></div></li>
+    <li><time>um 1250</time><div><h3>Stadtrechte</h3><p>Unter den Wittelsbachern wird Ingolstadt zur Stadt erhoben und mit einer ersten Mauer befestigt.</p></div></li>
+    <li><time>1385</time><div><h3>Das Kreuztor entsteht</h3><p>Das gotische Tor ist Teil der zweiten Stadtmauer – und heute das Wahrzeichen der Stadt.</p></div></li>
+    <li><time>1392–1447</time><div><h3>Herzogtum Bayern-Ingolstadt</h3><p>Ingolstadt wird Residenzstadt. Herzog Ludwig der Gebartete lässt das Neue Schloss und das Liebfrauenmünster bauen.</p></div></li>
+    <li><time>1472</time><div><h3>Erste Universität Bayerns</h3><p>Herzog Ludwig der Reiche gründet die Hohe Schule. Gelehrte aus ganz Europa kommen in die Stadt.</p></div></li>
+    <li><time>1516</time><div><h3>Reinheitsgebot</h3><p>Am 23. April erlassen die Herzöge Wilhelm IV. und Ludwig X. in Ingolstadt: Bier nur aus Gerste, Hopfen und Wasser.</p></div></li>
+    <li><time>1632</time><div><h3>Die Schweden vor der Stadt</h3><p>Im Dreißigjährigen Krieg belagert Gustav II. Adolf die Festung – vergeblich. Ingolstadt wird nie eingenommen.</p></div></li>
+    <li><time>1776</time><div><h3>Die Illuminaten</h3><p>Professor Adam Weishaupt gründet am 1. Mai den geheimen Illuminatenorden.</p></div></li>
+    <li><time>1800</time><div><h3>Die Uni zieht weg</h3><p>Die Universität wird nach Landshut verlegt (1826 weiter nach München – die heutige LMU).</p></div></li>
+    <li><time>1828–1848</time><div><h3>Landesfestung</h3><p>König Ludwig I. lässt Ingolstadt nach Plänen von Leo von Klenze zur bayerischen Landesfestung ausbauen.</p></div></li>
+    <li><time>1949</time><div><h3>Auto Union / Audi</h3><p>Die Auto Union siedelt sich neu in Ingolstadt an – heute hat Audi hier seinen Hauptsitz.</p></div></li>
+    <li><time>heute</time><div><h3>Junge Großstadt</h3><p>Technische Hochschule, Katholische Universität (Wirtschaftsfakultät), Museen und eine lebendige Altstadt.</p></div></li>
+  </ol>
+</section>
+
+<!-- LEGENDEN -->
+<section id="legenden" class="section">
+  <h2 class="section-title"><span class="tag tag-pink">05</span> Legenden & Geschichten</h2>
+  <div class="legends">
+    <article class="legend-card l1">
+      <div class="emoji" aria-hidden="true">⚡</div>
+      <h3>Frankensteins Labor</h3>
+      <p>In Mary Shelleys Roman (1818) studiert Victor Frankenstein in Ingolstadt und erschafft hier sein Geschöpf. Ganz zufällig ist das nicht: Die Universität war für ihre Anatomie berühmt – die <em>Alte Anatomie</em> steht noch heute.</p>
+      <span class="badge">Literatur</span>
+    </article>
+    <article class="legend-card l2">
+      <div class="emoji" aria-hidden="true">👁️</div>
+      <h3>Die Illuminaten</h3>
+      <p>1776 gründet Adam Weishaupt einen Geheimbund für Aufklärung und Vernunft. 1785 wird er verboten – doch bis heute ranken sich Verschwörungsmythen um den Orden aus Ingolstadt.</p>
+      <span class="badge">Geschichte</span>
+    </article>
+    <article class="legend-card l3">
+      <div class="emoji" aria-hidden="true">🐴</div>
+      <h3>Der Schwedenschimmel</h3>
+      <p>Bei der Belagerung 1632 soll eine Kanonenkugel das Pferd des Schwedenkönigs Gustav Adolf unter ihm getroffen haben. Der ausgestopfte Schimmel gilt als Trophäe und ist im Bayerischen Armeemuseum zu sehen.</p>
+      <span class="badge">Sage</span>
+    </article>
+    <article class="legend-card l4">
+      <div class="emoji" aria-hidden="true">🌊</div>
+      <h3>Die Schuttermutter</h3>
+      <p>Der Legende nach trieb ein Marienbild auf der Schutter flussaufwärts – gegen die Strömung – nach Ingolstadt. Die Menschen sahen darin ein Wunder und verehren die „Schuttermuttergottes“ seither.</p>
+      <span class="badge">Legende</span>
+    </article>
+    <article class="legend-card l5">
+      <div class="emoji" aria-hidden="true">🍺</div>
+      <h3>Reines Bier</h3>
+      <p>1516 wird in Ingolstadt das Reinheitsgebot verkündet – es gilt als älteste noch gültige Lebensmittelvorschrift der Welt. Jedes Jahr am 23. April wird der „Tag des Bieres“ gefeiert.</p>
+      <span class="badge">Fakt</span>
+    </article>
+    <article class="legend-card l6">
+      <div class="emoji" aria-hidden="true">🎨</div>
+      <h3>Das Wanderbild der Asamkirche</h3>
+      <p>Im Deckenfresko von Maria de Victoria verändern sich Bilder, je nachdem wo man steht: Ein Pfeil zielt scheinbar immer auf den Betrachter. Ein Trick der Brüder Asam von 1735.</p>
+      <span class="badge">Kunst</span>
+    </article>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie" class="section section-alt">
+  <h2 class="section-title"><span class="tag tag-orange">06</span> Galerie</h2>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<footer class="footer">
+  <p><strong>IN·tour</strong> – eine kleine Stadtführung durch Ingolstadt.</p>
+  <p class="small">Fotos: <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> – Urheber und Lizenz stehen auf der jeweiligen Dateiseite (Link unter jedem Bild). Karte: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende. Angaben ohne Gewähr.</p>
+  <a class="btn btn-ghost small-btn" href="#top">↑ nach oben</a>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" aria-label="Schließen">✕</button>
+  <img alt="">
+  <p class="lb-caption"></p>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="script.js"></script>
+</body>
+</html>
